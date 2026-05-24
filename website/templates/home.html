@@ -1,12 +1,45 @@
 {% extends 'base.html' %} {% block content %}
 
+<!-- <div class="col-md-6 offset-md-3"> -->
+{% if user.is_authenticated %}
+
+<table class="table table-hover table-bordered border-primary">
+  <thead>
+    <tr class="table-primary">
+      <th scope="col">Name</th>
+      <th scope="col">Email</th>
+      <th scope="col">Phone</th>
+      <th scope="col">Address</th>
+      <th scope="col">City</th>
+      <th scope="col">State</th>
+      <th scope="col">Zipcode</th>
+      <th scope="col">Created At</th>
+      <th scope="col">Id</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% if customers %} {% for customer in customers %}
+    <tr class="table-primary">
+      <td class="table-primary">
+        {{ customer.first_name }} {{ customer.last_name }}
+      </td>
+      <td class="table-secondary">{{ customer.email }}</td>
+      <td class="table-success">{{ customer.phone }}</td>
+      <td class="table-danger">{{ customer.address }}</td>
+      <td class="table-warning">{{ customer.city }}</td>
+      <td class="table-info">{{ customer.state }}</td>
+      <td class="table-light">{{ customer.zipcode }}</td>
+      <td class="table-dark">{{ customer.created_at }}</td>
+      <td class="table-secondary">
+        <a href="{% url 'customer' customer.id %}">{{ customer.id }}</a>
+      </td>
+    </tr>
+    {% endfor %} {% endif %}
+  </tbody>
+</table>
+
+{% else %}
 <div class="col-md-6 offset-md-3">
-  {% if user.is_authenticated %}
-
-  <h1>Hello World!</h1>
-
-  {% else %}
-
   <h1>Login</h1>
   <br />
 
@@ -37,5 +70,6 @@
     <button type="submit" class="btn btn-secondary">Login</button>
   </form>
 </div>
+<!-- </div> -->
 
 {% endif%} {% endblock %}
